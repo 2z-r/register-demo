@@ -656,9 +656,12 @@ function updateUrlWarning() {
 }
 
 // ── Init ──
-const nowD = new Date();
-document.getElementById('header-date').textContent =
-  nowD.getFullYear() + '年' + (nowD.getMonth()+1) + '月' + nowD.getDate() + '日';
+function updateHeaderDate() {
+  const d = new Date();
+  document.getElementById('header-date').textContent = d.getFullYear() + '年' + (d.getMonth()+1) + '月' + d.getDate() + '日';
+}
+updateHeaderDate();
+setInterval(updateHeaderDate, 60000);
 if (STORE_LABEL) document.getElementById('app-title').textContent = 'レジ（' + STORE_LABEL + '）';
 loadProducts();
 loadData();
