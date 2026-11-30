@@ -4,7 +4,7 @@
 // ・?store=a など URL の「?」以降は無視して同じ index.html を返す
 // ★ HTML・アイコンなどを更新したら、下の VERSION を書き換えてください（例: v3）
 const VERSION = 'v27';
-const CACHE = 'register-' + VERSION;
+const CACHE = 'register-demo-' + VERSION;
 
 const SCOPE = self.registration.scope;               // 例: https://example.com/app/
 const SCOPE_PATH = new URL(SCOPE).pathname;
@@ -48,7 +48,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+       .then(keys => Promise.all(keys.filter(k => k.startsWith('register-demo-') && k !== CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
