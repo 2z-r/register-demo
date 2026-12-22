@@ -189,6 +189,9 @@
   .checkout-panel > * { flex-shrink: 0; }
     .checkout-panel > .cart-list { flex: 1 1 auto; min-height: 110px; max-height: none; }
   }
+  /* 連携URL未設定の注意書きがあっても、レジの画面が下のタブの裏にはみ出さないようにする */
+  #page-register.active { display: flex; flex-direction: column; }
+  #page-register .register-page { flex: 1 1 auto; min-height: 0; height: auto; }
   .change-row .cr-val { font-size: 28px; }
     /* カート改善：A（色づけ）・C（点数と合計を1行／預かり5列×2段） */
   .cart-list { position: relative; }
