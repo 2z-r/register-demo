@@ -79,6 +79,9 @@ function doPost(e) {
       }
     });
 
+    // 書き込みのあと、日付→時刻→取引IDの順（古い順）に並べ替える
+    sortByDateTime(sheet);
+
     return ContentService
       .createTextOutput(JSON.stringify({ status: 'ok', count: rows.length, added: added, updated: updated }))
       .setMimeType(ContentService.MimeType.JSON);
@@ -181,4 +184,23 @@ function testPost() {
     renames: []
   }) } };
   Logger.log(doPost(e).getContent());
+}
+
+/**
+ * データ行を、日付→時刻→取引IDの昇順（古い順）に並べ替える。
+ * 見出し（1行目）は動かさない。
+ * 注意：表の右隣や下に、手で書いた合計や計算式を置いていると、行が混ざることがある。
+ */
+function sortByDateTime(sheet) {
+  const lastRow = sheet.getLastRow();
+  const lastCol = sheet.getLastColumn();
+  if (lastRow < 3 || lastCol === 0) return;
+  const headers = sheet.getRange(1, 1, 1, lastCol).getValues()[0];
+  const dateCol = headers.indexOf('日付') + 1;
+  const timeCol = headers.indexOf('時刻') + 1;
+  const idCol = headers.indexOf('取引ID') + 1;
+  if (dateCol === 0 || timeCol === 0) return;
+  const keys = [{ column: dateCol, ascending: true }, { column: timeCol, ascending: true }];
+  if (idCol > 0) keys.push({ column: idCol, ascending: true });
+  sheet.getRange(2, 1, lastRow - 1, lastCol).sort(keys);
 }
